@@ -1,53 +1,82 @@
 # codex-template-v2
 
-Template workspace for building a Bun-first Next.js scaffold with TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, and Neon Postgres.
+Bun-first scaffold for:
+- Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
+- TanStack Query + Next.js Server Actions
+- Neon Postgres + Drizzle ORM
+- Better Auth
+- Cloudinary (selected media integration)
 
-This repository is currently focused on planning and decision gates before full scaffold implementation.
+## Decision Gates
 
-## Set Codex Project Trust (Manual Config Helper)
+All required gate decisions are recorded in [`docs/adr/`](docs/adr):
+- ORM: Drizzle
+- Auth: Better Auth
+- Media: Cloudinary only
+- Redis/cache: deferred
+- i18n: deferred
+- Project map: root-level
 
-If your Codex app does not provide a trust UI action, run the helper script to add/update:
+## Quickstart (Bun-first)
 
-- `[projects."<absolute-project-path>"]`
-- `trust_level = "trusted"`
-
-in `~/.codex/config.toml`.
-
-## Critical Step: Restart Codex
-
-**You must restart Codex Desktop after changing trust settings in `~/.codex/config.toml`.**
-
-If you skip restart, the current app session may continue using stale trust state and scaffolding actions can fail or run with unexpected permission options.
-
-### Usage
-
-From this repository root:
+1. Install dependencies:
 
 ```bash
-bash scripts/codex-trust.sh
+bun install
 ```
 
-For a specific project path:
+2. Copy environment template and fill values:
 
 ```bash
-bash scripts/codex-trust.sh --project-path /absolute/project/path
+cp .env.example .env
 ```
 
-For a custom Codex config path:
+3. Generate and run DB migrations:
 
 ```bash
-bash scripts/codex-trust.sh --config /path/to/config.toml
+bun run db:generate
+bun run db:migrate
 ```
 
-To untrust (remove this project's trust section):
+4. (Optional) Seed sample data:
 
 ```bash
-bash scripts/codex-trust.sh --unset
+bun run db:seed
 ```
 
-### Verify
+5. Start development server:
 
 ```bash
-PROJECT_PATH="$(pwd -P)"
-grep -nF "[projects.\"$PROJECT_PATH\"]" ~/.codex/config.toml
+bun run dev
 ```
+
+## Auth + CRUD Flow
+
+- Public landing: `/`
+- Sign in: `/sign-in`
+- Sign up: `/sign-up`
+- Protected dashboard (CRUD todos): `/dashboard`
+- Cloudinary smoke path: `/cloudinary-smoke`
+
+## Verification Commands
+
+```bash
+bun run lint
+bun run typecheck
+bun run build
+bun run test
+```
+
+## Database Scripts
+
+```bash
+bun run db:generate
+bun run db:migrate
+bun run db:push
+bun run db:seed
+bun run auth:migrate
+```
+
+## CI
+
+CI is defined in `.github/workflows/ci.yml` and runs lint, typecheck, build, and Playwright smoke tests.

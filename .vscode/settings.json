@@ -4,6 +4,12 @@
     "titleBar.activeBackground": "#374602",
     "titleBar.activeForeground": "#F6FEDC",
     "titleBar.inactiveBackground": "#273202",
-    "titleBar.inactiveForeground": "#F6FEDC"
+    "titleBar.inactiveForeground": "#F6FEDC",
+    "statusBar.background": "#273102",
+    "statusBar.foreground": "#F6FEDC",
+    "statusBar.debuggingBackground": "#273102",
+    "statusBar.debuggingForeground": "#F6FEDC",
+    "statusBar.noFolderBackground": "#273102",
+    "statusBar.noFolderForeground": "#F6FEDC"
   }
 }
