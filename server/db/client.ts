@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
 
+import { resolveDatabaseUrls } from "@/config/database"
 import { env } from "@/config/env"
 import * as schema from "@/server/db/schema"
 
@@ -13,7 +14,9 @@ declare global {
 
 export function getDb(): Database {
   if (!globalThis.__db__) {
-    const client = postgres(env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres", {
+    const { runtimeUrl } = resolveDatabaseUrls(env)
+
+    const client = postgres(runtimeUrl ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres", {
       prepare: false,
       max: 1,
     })

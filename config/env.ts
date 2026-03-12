@@ -2,6 +2,7 @@ import { z } from "zod"
 
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
+  DATABASE_URL_UNPOOLED: z.string().min(1).optional(),
   BETTER_AUTH_SECRET: z.string().min(1).optional(),
   NEXT_PUBLIC_APP_URL: z.string().url().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),

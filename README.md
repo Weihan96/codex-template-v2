@@ -31,6 +31,8 @@ bun install
 cp .env.example .env
 ```
 
+Use Neon's pooled connection string for `DATABASE_URL` and the direct connection string for `DATABASE_URL_UNPOOLED`. The app runtime uses `DATABASE_URL`; Drizzle commands prefer `DATABASE_URL_UNPOOLED` when present.
+
 3. Generate and run DB migrations:
 
 ```bash
@@ -76,6 +78,12 @@ bun run db:push
 bun run db:seed
 bun run auth:migrate
 ```
+
+## Neon Connection Notes
+
+- `DATABASE_URL`: pooled Neon connection for the app runtime.
+- `DATABASE_URL_UNPOOLED`: direct Neon connection for migrations and other session-dependent tooling.
+- If `DATABASE_URL_UNPOOLED` is not set, Drizzle falls back to `DATABASE_URL`.
 
 ## CI
 
